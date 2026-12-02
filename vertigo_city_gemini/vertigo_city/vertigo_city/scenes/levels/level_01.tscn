@@ -1,0 +1,497 @@
+[gd_scene load_steps=24 format=3]
+
+[ext_resource type="Script" path="res://scripts/level_base.gd" id="1_level"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/gunner.tscn" id="4_gunner"]
+[ext_resource type="PackedScene" path="res://scenes/props/checkpoint.tscn" id="5_checkpoint"]
+[ext_resource type="PackedScene" path="res://scenes/props/goal.tscn" id="6_goal"]
+[ext_resource type="Script" path="res://scripts/window_grid.gd" id="7_windows"]
+[ext_resource type="Script" path="res://scripts/intro_cinematic.gd" id="8_intro"]
+[ext_resource type="Script" path="res://scripts/cinematic_shot.gd" id="9_shot"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_asphalt"]
+albedo_color = Color(0.17, 0.17, 0.19, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_tower"]
+albedo_color = Color(0.55, 0.58, 0.65, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_side"]
+albedo_color = Color(0.4, 0.42, 0.48, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_plat"]
+albedo_color = Color(0.95, 0.55, 0.2, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_landing"]
+albedo_color = Color(0.25, 0.75, 0.85, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_crate"]
+albedo_color = Color(0.5, 0.38, 0.26, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_car"]
+albedo_color = Color(0.7, 0.14, 0.14, 1)
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="Mat_skyline"]
+albedo_color = Color(0.22, 0.25, 0.33, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_barricade"]
+albedo_color = Color(0.9, 0.8, 0.1, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_ledge"]
+albedo_color = Color(0.22, 0.22, 0.28, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_unit"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="ProceduralSkyMaterial" id="Sky_mat"]
+sky_top_color = Color(0.22, 0.42, 0.74, 1)
+sky_horizon_color = Color(0.78, 0.84, 0.92, 1)
+ground_horizon_color = Color(0.78, 0.84, 0.92, 1)
+ground_bottom_color = Color(0.25, 0.25, 0.3, 1)
+
+[sub_resource type="Sky" id="Sky_city"]
+sky_material = SubResource("Sky_mat")
+
+[sub_resource type="Environment" id="Env_city"]
+background_mode = 2
+sky = SubResource("Sky_city")
+ambient_light_source = 3
+tonemap_mode = 2
+glow_enabled = true
+fog_enabled = true
+fog_light_color = Color(0.72, 0.8, 0.9, 1)
+fog_density = 0.0015
+
+[node name="Level01" type="Node3D"]
+script = ExtResource("1_level")
+level_title = "NIVEAU 1 — Les rues"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_city")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.86603, 0.38302, -0.32139, 0, 0.64279, 0.76604, 0.5, -0.66341, 0.55667, 0, 20, 0)
+shadow_enabled = true
+directional_shadow_max_distance = 150.0
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 14)
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]
+
+[node name="Geometry" type="Node3D" parent="."]
+
+[node name="Plaza" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 8)
+size = Vector3(52, 1, 32)
+material = SubResource("Mat_asphalt")
+use_collision = true
+
+[node name="Barricade" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 24.5)
+size = Vector3(52, 5, 1)
+material = SubResource("Mat_barricade")
+use_collision = true
+
+[node name="Tower" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 25, -35)
+size = Vector3(36, 110, 30)
+material = SubResource("Mat_tower")
+use_collision = true
+
+[node name="SideBuildingLeft" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 10, 0)
+size = Vector3(24, 80, 60)
+material = SubResource("Mat_side")
+use_collision = true
+
+[node name="SideBuildingRight" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, 5, 0)
+size = Vector3(24, 70, 60)
+material = SubResource("Mat_side")
+use_collision = true
+
+[node name="Car_1" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0.8, 10)
+size = Vector3(4.4, 1.6, 2)
+material = SubResource("Mat_car")
+use_collision = true
+
+[node name="Car_2" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.75, 6)
+size = Vector3(2, 1.5, 4.4)
+material = SubResource("Mat_car")
+use_collision = true
+
+[node name="Dumpster" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0.6, 18)
+size = Vector3(3, 1.2, 1.6)
+material = SubResource("Mat_crate")
+use_collision = true
+
+[node name="Crate_A" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.5, 4)
+size = Vector3(3, 1, 3)
+material = SubResource("Mat_crate")
+use_collision = true
+
+[node name="Container_B" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.1, -1)
+size = Vector3(5, 2.2, 3)
+material = SubResource("Mat_crate")
+use_collision = true
+
+[node name="Awning_C" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 3.15, -6)
+size = Vector3(4, 0.5, 3)
+material = SubResource("Mat_plat")
+use_collision = true
+
+[node name="Scaffold_D" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 4.35, -12)
+size = Vector3(4, 0.5, 4)
+material = SubResource("Mat_plat")
+use_collision = true
+
+[node name="Balcony_E" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 5.55, -18)
+size = Vector3(4, 0.5, 4)
+material = SubResource("Mat_plat")
+use_collision = true
+
+[node name="Balcony_F" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 6.75, -17.5)
+size = Vector3(4, 0.5, 5)
+material = SubResource("Mat_plat")
+use_collision = true
+
+[node name="Balcony_G" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 7.95, -18)
+size = Vector3(4, 0.5, 4)
+material = SubResource("Mat_plat")
+use_collision = true
+
+[node name="Balcony_H" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 9.15, -17.5)
+size = Vector3(4, 0.5, 5)
+material = SubResource("Mat_plat")
+use_collision = true
+
+[node name="Ledge_I" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 10.35, -18)
+size = Vector3(3, 0.5, 4)
+material = SubResource("Mat_plat")
+use_collision = true
+
+[node name="Ledge_J" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 11.55, -18.5)
+size = Vector3(3, 0.5, 3)
+material = SubResource("Mat_plat")
+use_collision = true
+
+[node name="Ledge_K" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 12.75, -18)
+size = Vector3(3, 0.5, 4)
+material = SubResource("Mat_plat")
+use_collision = true
+
+[node name="Ledge_L" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 13.95, -17.5)
+size = Vector3(3, 0.5, 5)
+material = SubResource("Mat_plat")
+use_collision = true
+
+[node name="Ledge_M" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 15.15, -18)
+size = Vector3(3, 0.5, 4)
+material = SubResource("Mat_plat")
+use_collision = true
+
+[node name="Ledge_N" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 16.35, -18.5)
+size = Vector3(3, 0.5, 3)
+material = SubResource("Mat_plat")
+use_collision = true
+
+[node name="Ledge_O" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.2, 17.55, -18)
+size = Vector3(3, 0.5, 4)
+material = SubResource("Mat_plat")
+use_collision = true
+
+[node name="Landing_P" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 18.75, -18)
+size = Vector3(6, 0.5, 4)
+material = SubResource("Mat_landing")
+use_collision = true
+
+[node name="Ledge_Q" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 19.95, -17.5)
+size = Vector3(3, 0.5, 5)
+material = SubResource("Mat_plat")
+use_collision = true
+
+[node name="Ledge_R" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 21.15, -18)
+size = Vector3(3, 0.5, 4)
+material = SubResource("Mat_plat")
+use_collision = true
+
+[node name="Ledge_S" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 22.35, -18.5)
+size = Vector3(3, 0.5, 3)
+material = SubResource("Mat_plat")
+use_collision = true
+
+[node name="Rooftop_T" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 23.55, -18)
+size = Vector3(4, 0.5, 4)
+material = SubResource("Mat_landing")
+use_collision = true
+
+[node name="Windows" type="MultiMeshInstance3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -19.95)
+script = ExtResource("7_windows")
+
+[node name="Skyline" type="Node3D" parent="."]
+
+[node name="Tower_00" type="MeshInstance3D" parent="Skyline"]
+transform = Transform3D(20.403, 0, 0, 0, 129.801, 0, 0, 0, 17.894, -150.571, 54.9, -122.391)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_01" type="MeshInstance3D" parent="Skyline"]
+transform = Transform3D(27.94, 0, 0, 0, 105.164, 0, 0, 0, 25.763, -114.909, 42.582, -118.626)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_02" type="MeshInstance3D" parent="Skyline"]
+transform = Transform3D(18.414, 0, 0, 0, 69.568, 0, 0, 0, 17.215, -89.906, 24.784, -123.495)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_03" type="MeshInstance3D" parent="Skyline"]
+transform = Transform3D(14.983, 0, 0, 0, 79.034, 0, 0, 0, 24.728, -63.784, 29.517, -120.476)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_04" type="MeshInstance3D" parent="Skyline"]
+transform = Transform3D(25.852, 0, 0, 0, 126.434, 0, 0, 0, 19.411, -28.441, 53.217, -131.719)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_05" type="MeshInstance3D" parent="Skyline"]
+transform = Transform3D(25.862, 0, 0, 0, 62.826, 0, 0, 0, 14.008, -4.871, 21.413, -112.136)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_06" type="MeshInstance3D" parent="Skyline"]
+transform = Transform3D(26.744, 0, 0, 0, 128.331, 0, 0, 0, 20.58, 25.088, 54.165, -132.386)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_07" type="MeshInstance3D" parent="Skyline"]
+transform = Transform3D(19.564, 0, 0, 0, 98.504, 0, 0, 0, 15.023, 62.321, 39.252, -101.675)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_08" type="MeshInstance3D" parent="Skyline"]
+transform = Transform3D(24.899, 0, 0, 0, 52.407, 0, 0, 0, 17.777, 95.786, 16.204, -138.59)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_09" type="MeshInstance3D" parent="Skyline"]
+transform = Transform3D(18.656, 0, 0, 0, 109.433, 0, 0, 0, 27.497, 121.847, 44.717, -124.623)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_10" type="MeshInstance3D" parent="Skyline"]
+transform = Transform3D(15.652, 0, 0, 0, 53.589, 0, 0, 0, 17.449, 145.89, 16.794, -100.6)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_11" type="MeshInstance3D" parent="Skyline"]
+transform = Transform3D(14.839, 0, 0, 0, 60.103, 0, 0, 0, 25.158, -110.851, 20.051, -70)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_12" type="MeshInstance3D" parent="Skyline"]
+transform = Transform3D(21.83, 0, 0, 0, 61.208, 0, 0, 0, 20.264, 96.787, 20.604, -70)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_13" type="MeshInstance3D" parent="Skyline"]
+transform = Transform3D(24.247, 0, 0, 0, 99.716, 0, 0, 0, 15.834, -100.706, 39.858, -48)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_14" type="MeshInstance3D" parent="Skyline"]
+transform = Transform3D(15.631, 0, 0, 0, 63.094, 0, 0, 0, 19.891, 102.258, 21.547, -48)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_15" type="MeshInstance3D" parent="Skyline"]
+transform = Transform3D(17.777, 0, 0, 0, 113.29, 0, 0, 0, 27.593, -95.902, 46.645, -26)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_16" type="MeshInstance3D" parent="Skyline"]
+transform = Transform3D(18.258, 0, 0, 0, 62.91, 0, 0, 0, 26.388, 108.918, 21.455, -26)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_17" type="MeshInstance3D" parent="Skyline"]
+transform = Transform3D(19.52, 0, 0, 0, 99.556, 0, 0, 0, 25.961, -108.216, 39.778, -4)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_18" type="MeshInstance3D" parent="Skyline"]
+transform = Transform3D(15.405, 0, 0, 0, 63.126, 0, 0, 0, 27.85, 120.273, 21.563, -4)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_19" type="MeshInstance3D" parent="Skyline"]
+transform = Transform3D(17.616, 0, 0, 0, 72.961, 0, 0, 0, 24.818, -110.574, 26.481, 18)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_20" type="MeshInstance3D" parent="Skyline"]
+transform = Transform3D(18.149, 0, 0, 0, 52.66, 0, 0, 0, 15.028, 114.209, 16.33, 18)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_21" type="MeshInstance3D" parent="Skyline"]
+transform = Transform3D(22.158, 0, 0, 0, 96.109, 0, 0, 0, 17.402, -109.993, 38.055, 40)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_22" type="MeshInstance3D" parent="Skyline"]
+transform = Transform3D(19.204, 0, 0, 0, 126.526, 0, 0, 0, 20.345, 114.873, 53.263, 40)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Enemies" type="Node3D" parent="."]
+
+[node name="Ledge_Gunner_Tuto" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 3.2, -19)
+size = Vector3(2.4, 0.4, 2)
+material = SubResource("Mat_ledge")
+use_collision = true
+
+[node name="Gunner_Tuto" parent="Enemies" instance=ExtResource("4_gunner")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 3.4, -19)
+detection_range = 28.0
+fire_interval = 2.0
+
+[node name="Ledge_Gunner_1" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 11.1, -19)
+size = Vector3(2.4, 0.4, 2)
+material = SubResource("Mat_ledge")
+use_collision = true
+
+[node name="Gunner_1" parent="Enemies" instance=ExtResource("4_gunner")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 11.3, -19)
+
+[node name="Ledge_Gunner_2" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 17.2, -19)
+size = Vector3(2.4, 0.4, 2)
+material = SubResource("Mat_ledge")
+use_collision = true
+
+[node name="Gunner_2" parent="Enemies" instance=ExtResource("4_gunner")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 17.4, -19)
+
+[node name="Ledge_Gunner_3" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 24.4, -19)
+size = Vector3(2.4, 0.4, 2)
+material = SubResource("Mat_ledge")
+use_collision = true
+
+[node name="Gunner_3" parent="Enemies" instance=ExtResource("4_gunner")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 24.6, -19)
+
+[node name="Ledge_Sniper_Left" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.8, 11.6, -8)
+size = Vector3(2.4, 0.4, 2)
+material = SubResource("Mat_ledge")
+use_collision = true
+
+[node name="Sniper_Left" parent="Enemies" instance=ExtResource("4_gunner")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.8, 11.8, -8)
+idle_yaw_deg = -90.0
+detection_range = 34.0
+fire_interval = 2.2
+bullet_damage = 10
+
+[node name="Ledge_Sniper_Right" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.8, 18.6, -12)
+size = Vector3(2.4, 0.4, 2)
+material = SubResource("Mat_ledge")
+use_collision = true
+
+[node name="Sniper_Right" parent="Enemies" instance=ExtResource("4_gunner")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.8, 18.8, -12)
+idle_yaw_deg = 90.0
+detection_range = 34.0
+fire_interval = 2.2
+bullet_damage = 10
+
+[node name="Checkpoints" type="Node3D" parent="."]
+
+[node name="Checkpoint_1" parent="Checkpoints" instance=ExtResource("5_checkpoint")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 10.6, -18)
+
+[node name="Checkpoint_2" parent="Checkpoints" instance=ExtResource("5_checkpoint")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 19, -18)
+
+[node name="Goal" parent="." instance=ExtResource("6_goal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 23.8, -18)
+
+[node name="IntroCinematic" type="Node3D" parent="."]
+process_mode = 3
+script = ExtResource("8_intro")
+
+[node name="Look_TowerTop" type="Marker3D" parent="IntroCinematic"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 45, -20)
+
+[node name="Shot1" type="Marker3D" parent="IntroCinematic"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 2, 20)
+script = ExtResource("9_shot")
+duration = 4.5
+travel = Vector3(6, 22, -10)
+caption = "Vertigo City. Une tour que personne n'a jamais escaladée…"
+look_target_path = NodePath("../Look_TowerTop")
+fov_start = 70.0
+fov_end = 70.0
+
+[node name="Shot2" type="Marker3D" parent="IntroCinematic"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 14, 8)
+script = ExtResource("9_shot")
+duration = 4.0
+travel = Vector3(16, 6, 0)
+caption = "Esquive les tirs, saute de plateforme en plateforme."
+look_target_path = NodePath("../../Goal")
+look_offset = Vector3(0, 3, 0)
+fov_start = 70.0
+fov_end = 60.0
+
+[node name="Shot3" type="Marker3D" parent="IntroCinematic"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2.2, 22.5)
+script = ExtResource("9_shot")
+duration = 3.0
+travel = Vector3(-5.3, 0.45, -4.6)
+caption = "À toi de jouer !"
+look_target_path = NodePath("../../Player")
+look_offset = Vector3(0, 1.4, 0)
+fov_start = 60.0
+fov_end = 75.0

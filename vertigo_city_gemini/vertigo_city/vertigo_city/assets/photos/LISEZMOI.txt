@@ -1,0 +1,3 @@
+Mets ici les photos de tes amis (jpg ou png, de préférence CARRÉES).
+Ensuite, dans l'éditeur Godot : sélectionne le Player (ou un Gunner) et glisse la photo
+dans la propriété "Photo" de l'inspecteur.

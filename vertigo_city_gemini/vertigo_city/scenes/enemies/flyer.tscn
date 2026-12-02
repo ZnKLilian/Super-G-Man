@@ -1,0 +1,68 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/flyer.gd" id="1_flyer"]
+[ext_resource type="PackedScene" path="res://scenes/weapons/bullet.tscn" id="2_bullet"]
+[ext_resource type="PackedScene" path="res://scenes/characters/blocky_character.tscn" id="3_character"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_flyer"]
+size = Vector3(1, 1.4, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mast"]
+size = Vector3(0.08, 0.2, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_blade"]
+size = Vector3(1.8, 0.04, 0.16)
+
+[sub_resource type="StandardMaterial3D" id="Mat_dark"]
+albedo_color = Color(0.12, 0.12, 0.16, 1)
+roughness = 0.6
+
+[sub_resource type="SphereMesh" id="SphereMesh_beacon"]
+radius = 0.1
+height = 0.2
+
+[sub_resource type="StandardMaterial3D" id="Mat_beacon"]
+albedo_color = Color(0.95, 0.3, 1, 1)
+emission_enabled = true
+emission = Color(0.85, 0.25, 1, 1)
+emission_energy_multiplier = 2.5
+
+[node name="Flyer" type="CharacterBody3D" groups=["enemy", "flyer"]]
+collision_layer = 4
+collision_mask = 1
+motion_mode = 1
+script = ExtResource("1_flyer")
+bullet_scene = ExtResource("2_bullet")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("BoxShape3D_flyer")
+
+[node name="Pivot" type="Node3D" parent="."]
+
+[node name="Character" parent="Pivot" instance=ExtResource("3_character")]
+body_color = Color(0.7, 0.35, 0.95, 1)
+
+[node name="Mast" type="MeshInstance3D" parent="Pivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+mesh = SubResource("BoxMesh_mast")
+surface_material_override/0 = SubResource("Mat_dark")
+
+[node name="Propeller" type="MeshInstance3D" parent="Pivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.52, 0)
+mesh = SubResource("BoxMesh_blade")
+surface_material_override/0 = SubResource("Mat_dark")
+
+[node name="BladeCross" type="MeshInstance3D" parent="Pivot/Propeller"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
+mesh = SubResource("BoxMesh_blade")
+surface_material_override/0 = SubResource("Mat_dark")
+
+[node name="Beacon" type="MeshInstance3D" parent="Pivot/Propeller"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_beacon")
+surface_material_override/0 = SubResource("Mat_beacon")
+
+[node name="Muzzle" type="Marker3D" parent="Pivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 1.1, -1.2)

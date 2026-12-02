@@ -1,0 +1,350 @@
+[gd_scene format=3 uid="uid://dpgnxl2wvix5u"]
+
+[ext_resource type="Script" uid="uid://bwslqvloo8bch" path="res://scripts/boss_level.gd" id="1_level"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="3_hud"]
+[ext_resource type="Texture2D" uid="uid://dmm7vpuxq8fh0" path="res://assets/photos/Mathys .png" id="3_hvqp8"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/boss.tscn" id="4_boss"]
+[ext_resource type="PackedScene" path="res://scenes/props/goal.tscn" id="5_goal"]
+[ext_resource type="Texture2D" uid="uid://bnw07k0w5gbjn" path="res://assets/photos/Capture d'écran 2026-12-01 234906.png" id="5_jgt0v"]
+[ext_resource type="Script" uid="uid://cqjaww3ffj3hk" path="res://scripts/intro_cinematic.gd" id="6_intro"]
+[ext_resource type="Script" uid="uid://qx20f5pw10w5" path="res://scripts/cinematic_shot.gd" id="7_shot"]
+
+[sub_resource type="ProceduralSkyMaterial" id="Sky_mat"]
+sky_top_color = Color(0.08, 0.06, 0.22, 1)
+sky_horizon_color = Color(0.95, 0.48, 0.28, 1)
+ground_bottom_color = Color(0.12, 0.06, 0.12, 1)
+ground_horizon_color = Color(0.95, 0.48, 0.28, 1)
+
+[sub_resource type="Sky" id="Sky_dusk"]
+sky_material = SubResource("Sky_mat")
+
+[sub_resource type="Environment" id="Env_dusk"]
+background_mode = 2
+sky = SubResource("Sky_dusk")
+ambient_light_source = 3
+ambient_light_energy = 0.72
+tonemap_mode = 2
+ssao_enabled = true
+glow_enabled = true
+glow_intensity = 0.9
+glow_bloom = 0.22
+fog_enabled = true
+fog_light_color = Color(0.75, 0.38, 0.32, 1)
+fog_density = 0.0035
+
+[sub_resource type="StandardMaterial3D" id="Mat_floor"]
+albedo_color = Color(0.22, 0.2, 0.26, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_pillar"]
+albedo_color = Color(0.36, 0.33, 0.42, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="Mat_block"]
+albedo_color = Color(0.9, 0.5, 0.2, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_platform"]
+albedo_color = Color(0.25, 0.7, 0.8, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_unit"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_skyline"]
+albedo_color = Color(0.16, 0.12, 0.2, 1)
+roughness = 0.9
+
+[node name="Level03" type="Node3D" unique_id=1714775579]
+script = ExtResource("1_level")
+level_title = "NIVEAU 3 — Le Sommet"
+next_level_delay = 3.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=712311092]
+environment = SubResource("Env_dusk")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1170495141]
+transform = Transform3D(0.64279, -0.28697, 0.71026, 0, 0.92718, 0.37461, -0.76604, -0.24079, 0.59598, 0, 20, 0)
+light_color = Color(1, 0.7, 0.46, 1)
+light_energy = 1.25
+shadow_enabled = true
+directional_shadow_max_distance = 120.0
+
+[node name="Player" parent="." unique_id=1279025524 instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 19)
+photo = ExtResource("3_hvqp8")
+
+[node name="HUD" parent="." unique_id=601618229 instance=ExtResource("3_hud")]
+
+[node name="Boss" parent="." unique_id=1816617484 instance=ExtResource("4_boss")]
+boss_name = "Juif Originel"
+photo = ExtResource("5_jgt0v")
+arena_radius = 6.5
+
+[node name="Goal" parent="." unique_id=7461764 instance=ExtResource("5_goal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 40)
+
+[node name="Geometry" type="Node3D" parent="." unique_id=763110066]
+
+[node name="Floor" type="CSGCylinder3D" parent="Geometry" unique_id=2036931229]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+use_collision = true
+radius = 24.0
+height = 1.0
+sides = 48
+material = SubResource("Mat_floor")
+
+[node name="Pillar_1" type="CSGBox3D" parent="Geometry" unique_id=204108925]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 2.25, 0)
+use_collision = true
+size = Vector3(2.2, 4.5, 2.2)
+material = SubResource("Mat_pillar")
+
+[node name="Pillar_2" type="CSGBox3D" parent="Geometry" unique_id=1827717550]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 2.25, 9.526)
+use_collision = true
+size = Vector3(2.2, 4.5, 2.2)
+material = SubResource("Mat_pillar")
+
+[node name="Pillar_3" type="CSGBox3D" parent="Geometry" unique_id=1417051045]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 2.25, 9.526)
+use_collision = true
+size = Vector3(2.2, 4.5, 2.2)
+material = SubResource("Mat_pillar")
+
+[node name="Pillar_4" type="CSGBox3D" parent="Geometry" unique_id=1124378924]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 2.25, 0)
+use_collision = true
+size = Vector3(2.2, 4.5, 2.2)
+material = SubResource("Mat_pillar")
+
+[node name="Pillar_5" type="CSGBox3D" parent="Geometry" unique_id=1724916387]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 2.25, -9.526)
+use_collision = true
+size = Vector3(2.2, 4.5, 2.2)
+material = SubResource("Mat_pillar")
+
+[node name="Pillar_6" type="CSGBox3D" parent="Geometry" unique_id=1580852232]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 2.25, -9.526)
+use_collision = true
+size = Vector3(2.2, 4.5, 2.2)
+material = SubResource("Mat_pillar")
+
+[node name="Block_WN" type="CSGBox3D" parent="Geometry" unique_id=650456809]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0.6, -11)
+use_collision = true
+size = Vector3(3, 1.2, 3)
+material = SubResource("Mat_block")
+
+[node name="Platform_WN" type="CSGBox3D" parent="Geometry" unique_id=260882906]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, 2.15, -11)
+use_collision = true
+size = Vector3(5, 0.5, 3.5)
+material = SubResource("Mat_platform")
+
+[node name="Block_WS" type="CSGBox3D" parent="Geometry" unique_id=985462507]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0.6, 11)
+use_collision = true
+size = Vector3(3, 1.2, 3)
+material = SubResource("Mat_block")
+
+[node name="Platform_WS" type="CSGBox3D" parent="Geometry" unique_id=1723387062]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, 2.15, 11)
+use_collision = true
+size = Vector3(5, 0.5, 3.5)
+material = SubResource("Mat_platform")
+
+[node name="Block_EN" type="CSGBox3D" parent="Geometry" unique_id=1901123107]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.6, -11)
+use_collision = true
+size = Vector3(3, 1.2, 3)
+material = SubResource("Mat_block")
+
+[node name="Platform_EN" type="CSGBox3D" parent="Geometry" unique_id=1825663713]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 2.15, -11)
+use_collision = true
+size = Vector3(5, 0.5, 3.5)
+material = SubResource("Mat_platform")
+
+[node name="Block_ES" type="CSGBox3D" parent="Geometry" unique_id=1094966224]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.6, 11)
+use_collision = true
+size = Vector3(3, 1.2, 3)
+material = SubResource("Mat_block")
+
+[node name="Platform_ES" type="CSGBox3D" parent="Geometry" unique_id=333681833]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 2.15, 11)
+use_collision = true
+size = Vector3(5, 0.5, 3.5)
+material = SubResource("Mat_platform")
+
+[node name="Skyline" type="Node3D" parent="." unique_id=1206629682]
+
+[node name="Tower_00" type="MeshInstance3D" parent="Skyline" unique_id=1292719917]
+transform = Transform3D(27.7, 0, 0, 0, 61.881, 0, 0, 0, 24.582, 70.783, -89.06, 119.601)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_01" type="MeshInstance3D" parent="Skyline" unique_id=66505305]
+transform = Transform3D(25.249, 0, 0, 0, 62.983, 0, 0, 0, 25.102, 39.91, -88.508, -145.408)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_02" type="MeshInstance3D" parent="Skyline" unique_id=556663163]
+transform = Transform3D(26.707, 0, 0, 0, 93.656, 0, 0, 0, 16.385, 107.083, -73.172, 2.14)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_03" type="MeshInstance3D" parent="Skyline" unique_id=652424382]
+transform = Transform3D(15.847, 0, 0, 0, 90.628, 0, 0, 0, 34.951, 10.379, -74.686, 92.69)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_04" type="MeshInstance3D" parent="Skyline" unique_id=2129244152]
+transform = Transform3D(15.681, 0, 0, 0, 77.365, 0, 0, 0, 21.579, 93.071, -81.317, -93.024)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_05" type="MeshInstance3D" parent="Skyline" unique_id=1568137718]
+transform = Transform3D(22.369, 0, 0, 0, 94.963, 0, 0, 0, 18.096, 123.358, -72.518, 109.875)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_06" type="MeshInstance3D" parent="Skyline" unique_id=1014692185]
+transform = Transform3D(24.063, 0, 0, 0, 68.861, 0, 0, 0, 26.04, 115.202, -85.57, 115.024)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_07" type="MeshInstance3D" parent="Skyline" unique_id=992015520]
+transform = Transform3D(15.743, 0, 0, 0, 62.918, 0, 0, 0, 32.318, -88.282, -88.541, 8.511)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_08" type="MeshInstance3D" parent="Skyline" unique_id=66265219]
+transform = Transform3D(34.375, 0, 0, 0, 91.514, 0, 0, 0, 32.879, 17.17, -74.243, -89.219)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_09" type="MeshInstance3D" parent="Skyline" unique_id=1689516992]
+transform = Transform3D(29.595, 0, 0, 0, 76.198, 0, 0, 0, 17.45, 10.284, -81.901, -127.663)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_10" type="MeshInstance3D" parent="Skyline" unique_id=1016474560]
+transform = Transform3D(33.463, 0, 0, 0, 72.528, 0, 0, 0, 32.751, 41.923, -83.736, -79.762)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_11" type="MeshInstance3D" parent="Skyline" unique_id=548118662]
+transform = Transform3D(22.716, 0, 0, 0, 71.263, 0, 0, 0, 34.897, -76.258, -84.369, 86.256)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_12" type="MeshInstance3D" parent="Skyline" unique_id=1975381822]
+transform = Transform3D(29.362, 0, 0, 0, 77.281, 0, 0, 0, 34.856, 78.201, -81.36, 13.312)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_13" type="MeshInstance3D" parent="Skyline" unique_id=603772531]
+transform = Transform3D(29.964, 0, 0, 0, 83.49, 0, 0, 0, 19.441, -124.866, -78.255, 6.644)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_14" type="MeshInstance3D" parent="Skyline" unique_id=496757691]
+transform = Transform3D(18.614, 0, 0, 0, 69.151, 0, 0, 0, 18.402, -124.019, -85.424, -45.963)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_15" type="MeshInstance3D" parent="Skyline" unique_id=653000146]
+transform = Transform3D(26.945, 0, 0, 0, 55.68, 0, 0, 0, 21.132, 93.865, -92.16, -46.296)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_16" type="MeshInstance3D" parent="Skyline" unique_id=1021409031]
+transform = Transform3D(30.54, 0, 0, 0, 87.584, 0, 0, 0, 22.498, 138.676, -76.208, 60.678)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_17" type="MeshInstance3D" parent="Skyline" unique_id=1850888573]
+transform = Transform3D(34.166, 0, 0, 0, 104.401, 0, 0, 0, 23.14, -71.771, -67.799, -142.854)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_18" type="MeshInstance3D" parent="Skyline" unique_id=1171977023]
+transform = Transform3D(32.663, 0, 0, 0, 70.656, 0, 0, 0, 24.818, 125.281, -84.672, -30.97)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_19" type="MeshInstance3D" parent="Skyline" unique_id=1722367672]
+transform = Transform3D(18.246, 0, 0, 0, 94.29, 0, 0, 0, 16.387, 2.765, -72.855, 157.59)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_20" type="MeshInstance3D" parent="Skyline" unique_id=449206489]
+transform = Transform3D(31.74, 0, 0, 0, 64.189, 0, 0, 0, 16.043, 17.713, -87.906, -116.984)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_21" type="MeshInstance3D" parent="Skyline" unique_id=1988866135]
+transform = Transform3D(18.413, 0, 0, 0, 68.595, 0, 0, 0, 16.389, -27.757, -85.703, 108.46)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_22" type="MeshInstance3D" parent="Skyline" unique_id=505832461]
+transform = Transform3D(29.917, 0, 0, 0, 63.872, 0, 0, 0, 24.579, 135.66, -88.064, -99.681)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_23" type="MeshInstance3D" parent="Skyline" unique_id=921835545]
+transform = Transform3D(29.572, 0, 0, 0, 61.665, 0, 0, 0, 15.566, 118.494, -89.167, -31.317)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_24" type="MeshInstance3D" parent="Skyline" unique_id=976262409]
+transform = Transform3D(32.629, 0, 0, 0, 73.435, 0, 0, 0, 27.027, 78.736, -83.283, -127.112)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_25" type="MeshInstance3D" parent="Skyline" unique_id=1955616123]
+transform = Transform3D(21.16, 0, 0, 0, 65.179, 0, 0, 0, 25.687, -135.232, -87.411, -75.61)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="IntroCinematic" type="Node3D" parent="." unique_id=1135685056]
+process_mode = 3
+script = ExtResource("6_intro")
+
+[node name="Look_Arena" type="Marker3D" parent="IntroCinematic" unique_id=1826723544]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+
+[node name="Shot1" type="Marker3D" parent="IntroCinematic" unique_id=1489729442]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 22, 28)
+script = ExtResource("7_shot")
+duration = 3.8
+caption = "Tout en haut de la tour… l'affrontement final."
+travel = Vector3(-14, -10, -10)
+look_target_path = NodePath("../Look_Arena")
+fov_start = 74.0
+fov_end = 62.0
+
+[node name="Shot2" type="Marker3D" parent="IntroCinematic" unique_id=2037690474]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 15.5)
+script = ExtResource("7_shot")
+duration = 3.4
+caption = "Tu n'aurais jamais dû venir ici !"
+travel = Vector3(0, 1.2, -5.5)
+look_target_path = NodePath("../../Boss")
+look_offset = Vector3(0, 3.6, 0)
+fov_start = 62.0
+fov_end = 46.0
+
+[node name="Shot3" type="Marker3D" parent="IntroCinematic" unique_id=796976549]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 2.4, 28)
+script = ExtResource("7_shot")
+duration = 2.6
+caption = "Esquive les lasers. À toi de jouer !"
+travel = Vector3(-6.3, 0.25, -5.1)
+look_target_path = NodePath("../../Player")
+look_offset = Vector3(0, 1.4, 0)
+fov_start = 50.0
+fov_end = 75.0

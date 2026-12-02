@@ -1,0 +1,568 @@
+[gd_scene format=3 uid="uid://dnh3il5ubt2b4"]
+
+[ext_resource type="Script" uid="uid://dfespqh4exwd3" path="res://scripts/level_base.gd" id="1_n536o"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_m2jhg"]
+[ext_resource type="Texture2D" uid="uid://dmm7vpuxq8fh0" path="res://assets/photos/Mathys .png" id="3_4dr30"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="3_q6ljp"]
+[ext_resource type="Texture2D" uid="uid://xyc1jauqeexe" path="res://assets/photos/IMG_6484.JPG" id="4_4dr30"]
+[ext_resource type="Texture2D" uid="uid://bjdeyo2v81cot" path="res://assets/photos/1000_F_309037022_yrSvYX15Gl7gSaS3Rdw0n0ih8GFTJ128.jpg" id="6_01hg1"]
+[ext_resource type="Texture2D" uid="uid://bnw07k0w5gbjn" path="res://assets/photos/Capture d'écran 2026-12-01 234906.png" id="7_m2jhg"]
+[ext_resource type="Texture2D" uid="uid://d037gcn1sreh2" path="res://assets/photos/IMG_8668.PNG" id="7_v5pqk"]
+[ext_resource type="Texture2D" uid="uid://yewhq1w5kc7v" path="res://assets/photos/IMG_3976.PNG" id="8_m2te4"]
+[ext_resource type="Script" uid="uid://br7je84gjkh2e" path="res://scripts/window_grid.gd" id="9_kxbgd"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/gunner.tscn" id="10_lky54"]
+[ext_resource type="PackedScene" path="res://scenes/props/checkpoint.tscn" id="11_ies7a"]
+[ext_resource type="PackedScene" path="res://scenes/props/goal.tscn" id="12_kx1rr"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/flyer.tscn" id="12_q6ljp"]
+[ext_resource type="Script" uid="uid://cqjaww3ffj3hk" path="res://scripts/intro_cinematic.gd" id="13_gus8w"]
+[ext_resource type="Script" uid="uid://qx20f5pw10w5" path="res://scripts/cinematic_shot.gd" id="14_xwa1x"]
+
+[sub_resource type="ProceduralSkyMaterial" id="Sky_mat"]
+sky_top_color = Color(0.16, 0.3, 0.62, 1)
+sky_horizon_color = Color(0.92, 0.72, 0.58, 1)
+ground_bottom_color = Color(0.18, 0.17, 0.24, 1)
+ground_horizon_color = Color(0.92, 0.72, 0.58, 1)
+
+[sub_resource type="Sky" id="Sky_city"]
+sky_material = SubResource("Sky_mat")
+
+[sub_resource type="Environment" id="Env_city"]
+background_mode = 2
+sky = SubResource("Sky_city")
+ambient_light_source = 3
+ambient_light_energy = 0.85
+tonemap_mode = 2
+ssao_enabled = true
+glow_enabled = true
+glow_intensity = 0.7
+glow_bloom = 0.15
+fog_enabled = true
+fog_light_color = Color(0.86, 0.69, 0.6, 1)
+fog_density = 0.0022
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3g50r"]
+albedo_texture = ExtResource("4_4dr30")
+
+[sub_resource type="StandardMaterial3D" id="Mat_asphalt"]
+albedo_color = Color(0.17, 0.17, 0.19, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ijn0p"]
+albedo_texture = ExtResource("6_01hg1")
+
+[sub_resource type="StandardMaterial3D" id="Mat_tower"]
+albedo_color = Color(0.55, 0.58, 0.65, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q6ljp"]
+albedo_texture = ExtResource("7_m2jhg")
+
+[sub_resource type="StandardMaterial3D" id="Mat_ledge"]
+albedo_color = Color(0.22, 0.22, 0.28, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_side"]
+albedo_color = Color(0.4, 0.42, 0.48, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cywot"]
+albedo_texture = ExtResource("7_v5pqk")
+
+[sub_resource type="StandardMaterial3D" id="Mat_car"]
+albedo_color = Color(0.7, 0.14, 0.14, 1)
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="Mat_crate"]
+albedo_color = Color(0.5, 0.38, 0.26, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1b0o8"]
+albedo_texture = ExtResource("8_m2te4")
+
+[sub_resource type="StandardMaterial3D" id="Mat_plat"]
+albedo_color = Color(0.95, 0.55, 0.2, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_landing"]
+albedo_color = Color(0.25, 0.75, 0.85, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_unit"]
+size = Vector3(1.1622314, 1.0405273, 1.2666016)
+
+[sub_resource type="StandardMaterial3D" id="Mat_skyline"]
+albedo_color = Color(0.2, 0.22, 0.3, 1)
+roughness = 0.9
+
+[node name="Level02" type="Node3D" unique_id=5615849]
+script = ExtResource("1_n536o")
+level_title = "NIVEAU 2 — Étages supérieurs"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=447928041]
+environment = SubResource("Env_city")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=2062811158]
+transform = Transform3D(0.86603, 0.38302, -0.32139, 0, 0.64279, 0.76604, 0.5, -0.66341, 0.55667, 0, 20, 0)
+light_color = Color(1, 0.88, 0.74, 1)
+light_energy = 1.15
+shadow_enabled = true
+directional_shadow_max_distance = 160.0
+
+[node name="Player" parent="." unique_id=1223899035 instance=ExtResource("2_m2jhg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 14)
+move_speed = 9.0
+jump_velocity = 11.0
+photo = ExtResource("3_4dr30")
+
+[node name="HUD" parent="." unique_id=103481621 instance=ExtResource("3_q6ljp")]
+
+[node name="Geometry" type="Node3D" parent="." unique_id=831089244]
+
+[node name="Plaza" type="CSGBox3D" parent="Geometry" unique_id=1353357443]
+transform = Transform3D(0.0048839524, -0.0012497731, 0.9999873, -0.00030149426, 0.99999917, 0.0012512627, -0.999988, -0.0003076106, 0.004883575, 0.58734363, -0.50063556, 10.652794)
+material_override = SubResource("StandardMaterial3D_3g50r")
+use_collision = true
+size = Vector3(10.669312, 1, 19.793823)
+material = SubResource("Mat_asphalt")
+
+[node name="Tower" type="CSGBox3D" parent="Geometry" unique_id=942931391]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -28.079666, -9.577822)
+material_override = SubResource("StandardMaterial3D_ijn0p")
+use_collision = true
+size = Vector3(36, 110, 30)
+material = SubResource("Mat_tower")
+
+[node name="Tower3" type="CSGBox3D" parent="Geometry" unique_id=531411498]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 23.439297, -88.23831)
+material_override = SubResource("StandardMaterial3D_ijn0p")
+use_collision = true
+size = Vector3(36, 159.39331, 30)
+material = SubResource("Mat_tower")
+
+[node name="Ledge_Sniper_Right11" type="CSGBox3D" parent="Geometry" unique_id=2107459890]
+transform = Transform3D(0.043331508, 0.9989649, 0.013819296, -0.3114209, 0.00036262535, 0.95027184, 0.9492836, -0.045480337, 0.31111434, -2.0375109, 109.649254, -73.55388)
+material_override = SubResource("StandardMaterial3D_q6ljp")
+use_collision = true
+size = Vector3(0.116497815, 14.651691, 16.425812)
+material = SubResource("Mat_ledge")
+
+[node name="Tower2" type="CSGBox3D" parent="Geometry" unique_id=467120854]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.258095, -9.641888, -5.19713)
+material_override = SubResource("StandardMaterial3D_ijn0p")
+use_collision = true
+size = Vector3(15.813171, 56.275146, 19.624756)
+material = SubResource("Mat_tower")
+
+[node name="SideBuildingLeft" type="CSGBox3D" parent="Geometry" unique_id=1096072612]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.937454, -31.601196, 4.0077515)
+material_override = SubResource("StandardMaterial3D_ijn0p")
+use_collision = true
+size = Vector3(24, 110.51929, 46.00769)
+material = SubResource("Mat_side")
+
+[node name="SideBuildingRight" type="CSGBox3D" parent="Geometry" unique_id=782236628]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.445095, -8.246094, -45.876945)
+material_override = SubResource("StandardMaterial3D_ijn0p")
+use_collision = true
+size = Vector3(24, 96.49219, 31.998535)
+material = SubResource("Mat_side")
+
+[node name="Car_1" type="CSGBox3D" parent="Geometry" unique_id=1141064795]
+transform = Transform3D(0.075209476, 0.11964024, 0.98996454, 0.69169563, 0.70883965, -0.13821486, -0.7182622, 0.6951491, -0.029443169, -4.5255356, 0.8, 10)
+material_override = SubResource("StandardMaterial3D_cywot")
+use_collision = true
+size = Vector3(4.4, 1.6, 2)
+material = SubResource("Mat_car")
+
+[node name="Crate_A" type="CSGBox3D" parent="Geometry" unique_id=1721895435]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.124756, 15.166763, -27.810284)
+use_collision = true
+size = Vector3(6.088745, 0.52490234, 5.0908203)
+material = SubResource("Mat_crate")
+
+[node name="Container_B" type="CSGBox3D" parent="Geometry" unique_id=107898334]
+transform = Transform3D(0.022749444, 0, -0.9997412, 0, 1, 0, 0.9997412, 0, 0.022749444, 6.0048904, 3.5598269, 13.143113)
+material_override = SubResource("StandardMaterial3D_1b0o8")
+use_collision = true
+size = Vector3(5, 7.119653, 2.2924805)
+material = SubResource("Mat_crate")
+
+[node name="Awning_C" type="CSGBox3D" parent="Geometry" unique_id=1741341858]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.907856, 25.317144, -27.828457)
+use_collision = true
+size = Vector3(4, 0.5, 6.519043)
+material = SubResource("Mat_plat")
+
+[node name="Awning_C2" type="CSGBox3D" parent="Geometry" unique_id=634842415]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.576315, 0.43629003, 12.311216)
+use_collision = true
+size = Vector3(3.3270264, 0.5, 5.203003)
+material = SubResource("Mat_plat")
+
+[node name="Awning_C4" type="CSGBox3D" parent="Geometry" unique_id=101956910]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.988487, 0.87258005, 6.4963474)
+use_collision = true
+size = Vector3(10.172821, 0.5, 5.203003)
+material = SubResource("Mat_plat")
+
+[node name="Awning_C3" type="CSGBox3D" parent="Geometry" unique_id=1348357865]
+transform = Transform3D(0.9470524, -0.32107896, 0, 0.32107896, 0.9470524, 0, 0, 0, 1, 21.274363, 1.3602502, 12.191451)
+use_collision = true
+size = Vector3(3.3270264, 0.5, 5.203003)
+material = SubResource("Mat_plat")
+
+[node name="Awning_C5" type="CSGBox3D" parent="Geometry" unique_id=2116725131]
+transform = Transform3D(1, 0, 0, 0, 0.8677656, -0.49697402, 0, 0.49697402, 0.8677656, 45.53347, 4.375438, -6.7606325)
+use_collision = true
+size = Vector3(5.3807983, 0.5, 15.313019)
+material = SubResource("Mat_plat")
+
+[node name="Scaffold_D" type="CSGBox3D" parent="Geometry" unique_id=1518412463]
+transform = Transform3D(0.90502125, 0.4253664, 0, -0.4253664, 0.90502125, 0, 0, 0, 1, 5.895388, 20.527323, -27.530102)
+use_collision = true
+size = Vector3(15.732178, 0.5, 6.506836)
+material = SubResource("Mat_plat")
+
+[node name="Balcony_E" type="CSGBox3D" parent="Geometry" unique_id=871005048]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 5.55, -63.41143)
+use_collision = true
+size = Vector3(4, 0.5, 4)
+material = SubResource("Mat_plat")
+
+[node name="Balcony_F" type="CSGBox3D" parent="Geometry" unique_id=1376098840]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 6.75, -62.91143)
+use_collision = true
+size = Vector3(4, 0.5, 5)
+material = SubResource("Mat_plat")
+
+[node name="Balcony_G" type="CSGBox3D" parent="Geometry" unique_id=224135235]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 7.95, -63.41143)
+use_collision = true
+size = Vector3(4, 0.5, 4)
+material = SubResource("Mat_plat")
+
+[node name="Balcony_H" type="CSGBox3D" parent="Geometry" unique_id=980527708]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.180523, 11.146279, -17.012552)
+use_collision = true
+size = Vector3(4, 0.5, 5)
+material = SubResource("Mat_plat")
+
+[node name="Ledge_I" type="CSGBox3D" parent="Geometry" unique_id=932735751]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.384857, 9.328787, -17.000664)
+use_collision = true
+size = Vector3(5.508789, 0.5, 5.817383)
+material = SubResource("Mat_plat")
+
+[node name="Ledge_J" type="CSGBox3D" parent="Geometry" unique_id=1921230494]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 11.960544, -63.91143)
+use_collision = true
+size = Vector3(3, 0.5, 3)
+material = SubResource("Mat_plat")
+
+[node name="Ledge_K" type="CSGBox3D" parent="Geometry" unique_id=1620403559]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 12.75, -63.41143)
+use_collision = true
+size = Vector3(3, 0.5, 4)
+material = SubResource("Mat_plat")
+
+[node name="Ledge_L" type="CSGBox3D" parent="Geometry" unique_id=621235383]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 13.95, -62.91143)
+use_collision = true
+size = Vector3(3, 0.5, 5)
+material = SubResource("Mat_plat")
+
+[node name="Ledge_M" type="CSGBox3D" parent="Geometry" unique_id=1433801884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 15.15, -63.41143)
+use_collision = true
+size = Vector3(3, 0.5, 4)
+material = SubResource("Mat_plat")
+
+[node name="Ledge_N" type="CSGBox3D" parent="Geometry" unique_id=8981074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 16.208317, -63.91143)
+use_collision = true
+size = Vector3(3, 0.5, 3)
+material = SubResource("Mat_plat")
+
+[node name="Ledge_O" type="CSGBox3D" parent="Geometry" unique_id=644237415]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.2, 17.55, -63.41143)
+use_collision = true
+size = Vector3(3, 0.5, 4)
+material = SubResource("Mat_plat")
+
+[node name="Landing_P" type="CSGBox3D" parent="Geometry" unique_id=1024449579]
+transform = Transform3D(-0.052273322, 0, 0.9986328, 0, 1, 0, -0.9986328, 0, -0.052273322, -11.588496, 27.118227, -2.1969097)
+use_collision = true
+size = Vector3(6, 0.5, 4)
+material = SubResource("Mat_landing")
+
+[node name="Ledge_Q" type="CSGBox3D" parent="Geometry" unique_id=1555611526]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 19.95, -62.91143)
+use_collision = true
+size = Vector3(3, 0.5, 5)
+material = SubResource("Mat_plat")
+
+[node name="Ledge_R" type="CSGBox3D" parent="Geometry" unique_id=1502055358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 21.15, -63.41143)
+use_collision = true
+size = Vector3(3, 0.5, 4)
+material = SubResource("Mat_plat")
+
+[node name="Ledge_S" type="CSGBox3D" parent="Geometry" unique_id=1180821790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.226114, 13.445583, -19.51389)
+use_collision = true
+size = Vector3(3, 0.5, 7.3398438)
+material = SubResource("Mat_plat")
+
+[node name="Rooftop_T" type="CSGBox3D" parent="Geometry" unique_id=1741876852]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.925194, 24.317917, -6.9907007)
+use_collision = true
+size = Vector3(4, 0.5, 5.972534)
+material = SubResource("Mat_landing")
+
+[node name="Windows" type="MultiMeshInstance3D" parent="Geometry" unique_id=369257444]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 5.46)
+script = ExtResource("9_kxbgd")
+
+[node name="Ledge_Gunner_Tuto" type="CSGBox3D" parent="Geometry" unique_id=769938369]
+transform = Transform3D(0.83444375, 0, -0.55109316, 0, 1, 0, 0.55109316, 0, 0.83444375, 53.551815, -0.3251648, -4.866247)
+use_collision = true
+size = Vector3(2.4, 0.4, 2)
+material = SubResource("Mat_ledge")
+
+[node name="Ledge_Gunner_1" type="CSGBox3D" parent="Geometry" unique_id=1373390515]
+transform = Transform3D(-0.7065446, 0, -0.7076685, 0, 1, 0, 0.7076685, 0, -0.7065446, 6.1709137, 20.205267, -35.42551)
+use_collision = true
+size = Vector3(2.4, 0.4, 2)
+material = SubResource("Mat_ledge")
+
+[node name="Ledge_Gunner_2" type="CSGBox3D" parent="Geometry" unique_id=387641998]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 17.2, -64.41143)
+use_collision = true
+size = Vector3(2.4, 0.4, 2)
+material = SubResource("Mat_ledge")
+
+[node name="Ledge_Gunner_3" type="CSGBox3D" parent="Geometry" unique_id=1586844083]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 24.4, -64.41143)
+use_collision = true
+size = Vector3(2.4, 0.4, 2)
+material = SubResource("Mat_ledge")
+
+[node name="Ledge_Sniper_Left" type="CSGBox3D" parent="Geometry" unique_id=918846516]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.8, 11.6, -53.41143)
+use_collision = true
+size = Vector3(2.4, 0.4, 2)
+material = SubResource("Mat_ledge")
+
+[node name="Ledge_Sniper_Right" type="CSGBox3D" parent="Geometry" unique_id=196424046]
+transform = Transform3D(0.48663208, 0, -0.87360704, 0, 1, 0, 0.87360704, 0, 0.48663208, 30.989296, 2.693081, 9.371719)
+use_collision = true
+size = Vector3(2.4, 0.4, 2)
+material = SubResource("Mat_ledge")
+
+[node name="Skyline" type="Node3D" parent="." unique_id=830159709]
+
+[node name="Tower_00" type="MeshInstance3D" parent="Skyline" unique_id=864375641]
+transform = Transform3D(20.403, 0, 0, 0, 129.801, 0, 0, 0, 17.894, -150.571, 54.9, -122.391)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_01" type="MeshInstance3D" parent="Skyline" unique_id=2128736118]
+transform = Transform3D(27.94, 0, 0, 0, 105.164, 0, 0, 0, 25.763, -114.909, 42.582, -118.626)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_02" type="MeshInstance3D" parent="Skyline" unique_id=339185852]
+transform = Transform3D(18.414, 0, 0, 0, 69.568, 0, 0, 0, 17.215, -89.906, 24.784, -123.495)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_03" type="MeshInstance3D" parent="Skyline" unique_id=1148203496]
+transform = Transform3D(14.983, 0, 0, 0, 79.034, 0, 0, 0, 24.728, -63.784, 29.517, -120.476)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_04" type="MeshInstance3D" parent="Skyline" unique_id=1815893851]
+transform = Transform3D(25.852, 0, 0, 0, 126.434, 0, 0, 0, 19.411, -28.441, 53.217, -131.719)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_05" type="MeshInstance3D" parent="Skyline" unique_id=579325057]
+transform = Transform3D(25.862, 0, 0, 0, 62.826, 0, 0, 0, 14.008, -4.871, 21.413, -112.136)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_06" type="MeshInstance3D" parent="Skyline" unique_id=711165591]
+transform = Transform3D(26.744, 0, 0, 0, 128.331, 0, 0, 0, 20.58, 25.088, 54.165, -132.386)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_07" type="MeshInstance3D" parent="Skyline" unique_id=1103321593]
+transform = Transform3D(19.564, 0, 0, 0, 98.504, 0, 0, 0, 15.023, 62.321, 39.252, -101.675)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_08" type="MeshInstance3D" parent="Skyline" unique_id=141675256]
+transform = Transform3D(24.899, 0, 0, 0, 52.407, 0, 0, 0, 17.777, 95.786, 16.204, -138.59)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_09" type="MeshInstance3D" parent="Skyline" unique_id=1801957901]
+transform = Transform3D(18.656, 0, 0, 0, 109.433, 0, 0, 0, 27.497, 121.847, 44.717, -124.623)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_10" type="MeshInstance3D" parent="Skyline" unique_id=391278475]
+transform = Transform3D(15.652, 0, 0, 0, 53.589, 0, 0, 0, 17.449, 145.89, 16.794, -100.6)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_11" type="MeshInstance3D" parent="Skyline" unique_id=2016307324]
+transform = Transform3D(14.839, 0, 0, 0, 60.103, 0, 0, 0, 25.158, -110.851, 20.051, -70)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_12" type="MeshInstance3D" parent="Skyline" unique_id=541025812]
+transform = Transform3D(21.83, 0, 0, 0, 61.208, 0, 0, 0, 20.264, 96.787, 20.604, -70)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_13" type="MeshInstance3D" parent="Skyline" unique_id=783578822]
+transform = Transform3D(24.247, 0, 0, 0, 99.716, 0, 0, 0, 15.834, -100.706, 39.858, -48)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_14" type="MeshInstance3D" parent="Skyline" unique_id=436632244]
+transform = Transform3D(15.631, 0, 0, 0, 63.094, 0, 0, 0, 19.891, 102.258, 21.547, -48)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_15" type="MeshInstance3D" parent="Skyline" unique_id=1064577918]
+transform = Transform3D(17.777, 0, 0, 0, 113.29, 0, 0, 0, 27.593, -95.902, 46.645, -26)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_16" type="MeshInstance3D" parent="Skyline" unique_id=2077991897]
+transform = Transform3D(18.258, 0, 0, 0, 62.91, 0, 0, 0, 26.388, 108.918, 21.455, -26)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_17" type="MeshInstance3D" parent="Skyline" unique_id=1118457465]
+transform = Transform3D(19.52, 0, 0, 0, 99.556, 0, 0, 0, 25.961, -108.216, 39.778, -4)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_18" type="MeshInstance3D" parent="Skyline" unique_id=599925219]
+transform = Transform3D(15.405, 0, 0, 0, 63.126, 0, 0, 0, 27.85, 120.273, 21.563, -4)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_19" type="MeshInstance3D" parent="Skyline" unique_id=907303126]
+transform = Transform3D(17.616, 0, 0, 0, 72.961, 0, 0, 0, 24.818, -110.574, 26.481, 18)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_21" type="MeshInstance3D" parent="Skyline" unique_id=1326851776]
+transform = Transform3D(22.158, 0, 0, 0, 96.109, 0, 0, 0, 17.402, -109.993, 38.055, 40)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Tower_22" type="MeshInstance3D" parent="Skyline" unique_id=124424974]
+transform = Transform3D(19.204, 0, 0, 0, 126.526, 0, 0, 0, 20.345, 114.873, 53.263, 40)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_skyline")
+
+[node name="Enemies" type="Node3D" parent="." unique_id=666068021]
+
+[node name="Gunner_Tuto" parent="Enemies" unique_id=634423640 instance=ExtResource("10_lky54")]
+transform = Transform3D(0.83444375, 0, -0.55109316, 0, 1, 0, 0.55109316, 0, 0.83444375, 53.551815, -0.12516594, -4.866247)
+detection_range = 28.0
+fire_interval = 2.0
+
+[node name="Gunner_1" parent="Enemies" unique_id=1403766459 instance=ExtResource("10_lky54")]
+transform = Transform3D(-0.7065446, 0, -0.7076685, 0, 1, 0, 0.7076685, 0, -0.7065446, 6.1709137, 20.405266, -35.42551)
+
+[node name="Gunner_2" parent="Enemies" unique_id=240050853 instance=ExtResource("10_lky54")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 17.4, -64.41143)
+
+[node name="Gunner_3" parent="Enemies" unique_id=2121659949 instance=ExtResource("10_lky54")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 24.6, -64.41143)
+
+[node name="Sniper_Left" parent="Enemies" unique_id=1119532430 instance=ExtResource("10_lky54")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.8, 11.8, -53.41143)
+idle_yaw_deg = -90.0
+detection_range = 34.0
+fire_interval = 2.2
+bullet_damage = 10
+
+[node name="Sniper_Right" parent="Enemies" unique_id=1735068252 instance=ExtResource("10_lky54")]
+transform = Transform3D(0.48663208, 0, -0.87360704, 0, 1, 0, 0.87360704, 0, 0.48663208, 30.989296, 2.8930798, 9.371719)
+idle_yaw_deg = 90.0
+detection_range = 34.0
+fire_interval = 2.2
+bullet_damage = 10
+
+[node name="Flyer" parent="Enemies" unique_id=1953945121 instance=ExtResource("12_q6ljp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.394728, 21.61502, -41.797264)
+
+[node name="Checkpoints" type="Node3D" parent="." unique_id=1616829412]
+
+[node name="Checkpoint_1" parent="Checkpoints" unique_id=1613198118 instance=ExtResource("11_ies7a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.474213, 9.578787, -16.091972)
+
+[node name="Checkpoint_2" parent="Checkpoints" unique_id=1500897150 instance=ExtResource("11_ies7a")]
+transform = Transform3D(-0.052273322, 0, 0.9986328, 0, 1, 0, -0.9986328, 0, -0.052273322, -11.549165, 26.988556, -1.4455351)
+
+[node name="Goal" parent="." unique_id=1464227200 instance=ExtResource("12_kx1rr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.925194, 24.567917, -7.976968)
+
+[node name="IntroCinematic" type="Node3D" parent="." unique_id=984608597]
+process_mode = 3
+script = ExtResource("13_gus8w")
+
+[node name="Look_StartPath" type="Marker3D" parent="IntroCinematic" unique_id=1457422797]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 4, 4)
+
+[node name="Look_Ascent" type="Marker3D" parent="IntroCinematic" unique_id=1457422798]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 20, -24)
+
+[node name="Shot1" type="Marker3D" parent="IntroCinematic" unique_id=2115380809]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 14, 30)
+script = ExtResource("14_xwa1x")
+duration = 3.8
+caption = "Étages supérieurs. Un faux pas, et c'est le vide."
+travel = Vector3(34, -4, -18)
+look_target_path = NodePath("../Look_StartPath")
+fov_start = 74.0
+fov_end = 64.0
+
+[node name="Shot2" type="Marker3D" parent="IntroCinematic" unique_id=961285344]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 22, -36)
+script = ExtResource("14_xwa1x")
+duration = 3.6
+caption = "Contourne la tour et grimpe sous le feu des snipers."
+travel = Vector3(-28, 12, -4)
+look_target_path = NodePath("../Look_Ascent")
+fov_start = 66.0
+fov_end = 58.0
+
+[node name="Shot3" type="Marker3D" parent="IntroCinematic" unique_id=644531543]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 36, -6)
+script = ExtResource("14_xwa1x")
+duration = 3.0
+caption = "Atteins le toit pour accéder au sommet."
+travel = Vector3(16, -2, -16)
+look_target_path = NodePath("../../Goal")
+look_offset = Vector3(0, 1.8, 0)
+fov_start = 62.0
+fov_end = 54.0
+
+[node name="Shot4" type="Marker3D" parent="IntroCinematic" unique_id=644531544]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 4.5, 22)
+script = ExtResource("14_xwa1x")
+duration = 2.6
+caption = "Ne regarde pas en bas. À toi de jouer !"
+travel = Vector3(6.7, -1.85, -4.1)
+look_target_path = NodePath("../../Player")
+look_offset = Vector3(0, 1.4, 0)
+fov_start = 58.0
+fov_end = 75.0

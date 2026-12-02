@@ -1,0 +1,52 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/boss.gd" id="1_boss"]
+[ext_resource type="PackedScene" path="res://scenes/weapons/bullet.tscn" id="2_bullet"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/flyer.tscn" id="3_flyer"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_boss"]
+size = Vector3(4.25, 6.5, 0.6)
+
+[sub_resource type="QuadMesh" id="QuadMesh_boss"]
+size = Vector2(5, 6.5)
+
+[sub_resource type="StandardMaterial3D" id="Mat_boss"]
+shading_mode = 0
+cull_mode = 2
+albedo_color = Color(0.45, 0.15, 0.55, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_shadow"]
+top_radius = 2.2
+bottom_radius = 2.2
+height = 0.02
+radial_segments = 32
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="Mat_shadow"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 0.35)
+
+[node name="Boss" type="AnimatableBody3D" groups=["enemy", "boss"]]
+collision_layer = 4
+collision_mask = 0
+sync_to_physics = true
+script = ExtResource("1_boss")
+bullet_scene = ExtResource("2_bullet")
+flyer_scene = ExtResource("3_flyer")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.25, 0)
+shape = SubResource("BoxShape3D_boss")
+
+[node name="Visual" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.25, 0)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_boss")
+material_override = SubResource("Mat_boss")
+
+[node name="Shadow" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_shadow")
+material_override = SubResource("Mat_shadow")
